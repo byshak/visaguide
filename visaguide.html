@@ -1,0 +1,527 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <!-- SEO META TAGS -->
+  <title>VisaGuide — Free AI Visa Requirements Checker 2026</title>
+  <meta name="description" content="Check visa requirements instantly for any country. Free AI-powered visa guide covering documents needed, processing time, costs, visa-on-arrival, and step-by-step application process for 195+ countries."/>
+  <meta name="keywords" content="visa requirements, visa checker, do I need a visa, visa on arrival, tourist visa, visa application, travel visa, schengen visa, UK visa, US visa, visa guide, free visa checker, ai visa guide, visa 2026"/>
+  <meta name="author" content="VisaGuide by G. Shakeel"/>
+  <meta name="robots" content="index, follow"/>
+  <link rel="canonical" href="https://byshak.github.io/visaguide/"/>
+  <meta property="og:type" content="website"/>
+  <meta property="og:title" content="VisaGuide — Free AI Visa Requirements Checker 2026"/>
+  <meta property="og:description" content="Instantly check visa requirements for any country. Documents, costs, processing time and step-by-step guide — powered by AI. Free, no signup."/>
+  <meta property="og:url" content="https://byshak.github.io/visaguide/"/>
+  <meta property="og:site_name" content="VisaGuide"/>
+  <meta name="twitter:card" content="summary_large_image"/>
+  <meta name="twitter:title" content="VisaGuide — Free AI Visa Requirements Checker"/>
+  <meta name="twitter:description" content="Check visa requirements for any country instantly. Free AI-powered tool."/>
+  <script type="application/ld+json">
+  {"@context":"https://schema.org","@type":"WebApplication","name":"VisaGuide","description":"Free AI-powered visa requirements checker for 195+ countries","url":"https://byshak.github.io/visaguide/","applicationCategory":"TravelApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"author":{"@type":"Person","name":"G. Shakeel"}}
+  </script>
+  <!--
+    VisaGuide — AI Visa Requirements Checker
+    © 2026 VisaGuide by G. Shakeel. All rights reserved.
+    Unauthorised copying, modification, distribution or use of this software is strictly prohibited.
+  -->
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet"/>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --bg: #0a0c10;
+      --surface: #111318;
+      --card: #161a22;
+      --card2: #1c2030;
+      --border: rgba(255,255,255,0.07);
+      --border2: rgba(255,255,255,0.12);
+      --text: #f0ede8;
+      --muted: #6b7280;
+      --muted2: #9ca3af;
+      --accent: #e8c46a;
+      --accent2: #f0d080;
+      --accent-dark: #c8a84a;
+      --blue: #4f9eff;
+      --blue-light: rgba(79,158,255,0.1);
+      --green: #34d399;
+      --green-light: rgba(52,211,153,0.1);
+      --orange: #fb923c;
+      --orange-light: rgba(251,146,60,0.1);
+      --red: #f87171;
+      --red-light: rgba(248,113,113,0.1);
+      --font: 'Nunito', sans-serif;
+      --shadow: 0 4px 24px rgba(0,0,0,0.4);
+      --shadow-lg: 0 12px 48px rgba(0,0,0,0.6);
+      --radius: 16px;
+    }
+
+    body { background: var(--bg); color: var(--text); font-family: var(--font); min-height: 100vh; overflow-x: hidden; }
+
+    /* Ambient background */
+    body::before {
+      content: ''; position: fixed; inset: 0; pointer-events: none; z-index: 0;
+      background:
+        radial-gradient(ellipse 80% 50% at 10% 20%, rgba(232,196,106,0.04) 0%, transparent 60%),
+        radial-gradient(ellipse 60% 40% at 90% 80%, rgba(79,158,255,0.04) 0%, transparent 60%);
+    }
+
+    /* ── Modal ── */
+    .modal-overlay { position: fixed; inset: 0; background: rgba(0,0,0,0.7); backdrop-filter: blur(8px); z-index: 300; display: none; align-items: center; justify-content: center; padding: 1rem; }
+    .modal-overlay.open { display: flex; }
+    .modal { background: var(--card); border: 1px solid var(--border2); border-radius: 20px; padding: 2.2rem; width: 100%; max-width: 420px; box-shadow: var(--shadow-lg); animation: modalIn 0.25s ease both; }
+    .modal-icon { font-size: 2.2rem; margin-bottom: 0.8rem; }
+    .modal-title { font-size: 1.2rem; font-weight: 900; margin-bottom: 0.4rem; color: var(--text); }
+    .modal-sub { font-size: 0.8rem; color: var(--muted2); margin-bottom: 1.4rem; line-height: 1.7; font-weight: 600; }
+    .modal-input { width: 100%; background: var(--bg); border: 1.5px solid var(--border2); border-radius: 10px; padding: 0.8rem 1rem; font-family: var(--font); font-size: 0.85rem; font-weight: 600; outline: none; color: var(--text); transition: border-color 0.2s; margin-bottom: 0.9rem; }
+    .modal-input:focus { border-color: var(--accent); }
+    .modal-input::placeholder { color: var(--muted); }
+    .modal-btn { width: 100%; padding: 0.85rem; border-radius: 10px; border: none; background: var(--accent); color: #0a0c10; font-family: var(--font); font-size: 0.9rem; font-weight: 900; cursor: pointer; transition: all 0.2s; }
+    .modal-btn:hover { background: var(--accent2); transform: translateY(-1px); }
+    .modal-note { font-size: 0.7rem; color: var(--muted); margin-top: 0.9rem; text-align: center; line-height: 1.6; font-weight: 600; }
+    .modal-note a { color: var(--accent); text-decoration: none; font-weight: 700; }
+
+    /* ── Topbar ── */
+    .topbar { position: sticky; top: 0; z-index: 100; background: rgba(10,12,16,0.85); backdrop-filter: blur(16px); border-bottom: 1px solid var(--border); padding: 0.9rem 2rem; display: flex; align-items: center; justify-content: space-between; }
+    .brand { display: flex; align-items: center; gap: 0.7rem; text-decoration: none; }
+    .brand-icon { width: 36px; height: 36px; background: linear-gradient(135deg, var(--accent), var(--accent-dark)); border-radius: 10px; display: flex; align-items: center; justify-content: center; font-size: 1.1rem; }
+    .brand-name { font-size: 1.05rem; font-weight: 900; color: var(--text); letter-spacing: -0.02em; }
+    .brand-name span { color: var(--accent); }
+    .api-badge { display: flex; align-items: center; gap: 0.4rem; padding: 0.38rem 0.9rem; border-radius: 20px; font-size: 0.7rem; font-weight: 700; cursor: pointer; transition: all 0.2s; border: 1px solid var(--border2); background: var(--card); color: var(--muted2); }
+    .api-badge.connected { background: var(--green-light); color: var(--green); border-color: rgba(52,211,153,0.3); }
+    .api-badge .dot { width: 6px; height: 6px; border-radius: 50%; background: currentColor; }
+
+    /* ── Hero ── */
+    .hero { position: relative; z-index: 1; min-height: 420px; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 4rem 1.5rem 3rem; text-align: center; overflow: hidden; }
+    .hero-bg { position: absolute; inset: 0; z-index: 0; background: linear-gradient(160deg, #0d1117 0%, #111827 40%, #0d1117 100%); }
+    .hero-bg::before { content: ''; position: absolute; top: -40%; left: 50%; transform: translateX(-50%); width: 800px; height: 800px; background: radial-gradient(circle, rgba(232,196,106,0.08) 0%, transparent 65%); pointer-events: none; }
+    .hero-bg::after { content: ''; position: absolute; bottom: 0; left: 0; right: 0; height: 1px; background: linear-gradient(90deg, transparent, var(--border2), transparent); }
+    .hero-content { position: relative; z-index: 1; max-width: 640px; }
+    .hero-tag { display: inline-flex; align-items: center; gap: 0.5rem; background: rgba(232,196,106,0.1); border: 1px solid rgba(232,196,106,0.25); border-radius: 20px; padding: 0.35rem 1.1rem; font-size: 0.72rem; font-weight: 800; color: var(--accent); letter-spacing: 0.06em; margin-bottom: 1.4rem; }
+    .hero h1 { font-size: clamp(2rem, 5vw, 3.2rem); font-weight: 900; letter-spacing: -0.03em; line-height: 1.08; margin-bottom: 1rem; }
+    .hero h1 em { font-style: normal; color: var(--accent); }
+    .hero-sub { font-size: 0.95rem; color: var(--muted2); font-weight: 600; line-height: 1.7; margin-bottom: 2.5rem; max-width: 480px; margin-left: auto; margin-right: auto; }
+    .hero-stats { display: flex; justify-content: center; gap: 3rem; flex-wrap: wrap; }
+    .hero-stat-num { font-size: 1.6rem; font-weight: 900; color: var(--accent); }
+    .hero-stat-label { font-size: 0.68rem; color: var(--muted2); font-weight: 600; margin-top: 0.1rem; }
+
+    /* ── Main ── */
+    .main { position: relative; z-index: 1; max-width: 860px; margin: 0 auto; padding: 2rem 1.5rem 5rem; }
+
+    /* ── Search Card ── */
+    .search-card { background: var(--card); border: 1px solid var(--border2); border-radius: var(--radius); padding: 1.8rem; margin-bottom: 1.5rem; box-shadow: var(--shadow); }
+    .search-title { font-size: 0.68rem; font-weight: 800; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted2); margin-bottom: 1.3rem; }
+    .search-grid { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 1rem; margin-bottom: 1.3rem; }
+    @media (max-width: 640px) { .search-grid { grid-template-columns: 1fr; } }
+    .field-group { display: flex; flex-direction: column; gap: 0.4rem; }
+    .field-label { font-size: 0.72rem; font-weight: 800; color: var(--muted2); }
+    select { background: var(--bg); border: 1.5px solid var(--border); border-radius: 10px; color: var(--text); font-family: var(--font); font-size: 0.85rem; font-weight: 700; padding: 0.7rem 2.2rem 0.7rem 0.9rem; outline: none; cursor: pointer; transition: all 0.2s; width: 100%; appearance: none; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M0 0l5 6 5-6z' fill='%236b7280'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 0.8rem center; background-color: var(--bg); }
+    select:focus { border-color: var(--accent); background-color: rgba(232,196,106,0.05); }
+    select option { background: #111318; }
+
+    .search-btn { width: 100%; padding: 0.95rem; border-radius: 12px; border: none; background: linear-gradient(135deg, var(--accent), var(--accent-dark)); color: #0a0c10; font-family: var(--font); font-size: 0.95rem; font-weight: 900; cursor: pointer; transition: all 0.2s; letter-spacing: 0.02em; }
+    .search-btn:hover { transform: translateY(-2px); box-shadow: 0 6px 20px rgba(232,196,106,0.3); }
+    .search-btn:disabled { opacity: 0.5; cursor: default; transform: none; box-shadow: none; }
+
+    /* ── Loading ── */
+    .loading-state { background: var(--card); border: 1px solid var(--border); border-radius: var(--radius); padding: 3.5rem; text-align: center; display: none; }
+    .spinner { width: 40px; height: 40px; border: 3px solid var(--border); border-top-color: var(--accent); border-radius: 50%; animation: spin 0.8s linear infinite; margin: 0 auto 1.2rem; }
+    .loading-text { font-size: 0.95rem; font-weight: 800; color: var(--text); }
+    .loading-sub { font-size: 0.75rem; color: var(--muted2); margin-top: 0.4rem; font-weight: 600; }
+
+    /* ── Empty ── */
+    .empty-state { background: var(--card); border: 1px solid var(--border); border-radius: var(--radius); padding: 4rem 2rem; text-align: center; }
+    .empty-icon { font-size: 3rem; margin-bottom: 1.2rem; }
+    .empty-title { font-size: 1.2rem; font-weight: 900; margin-bottom: 0.5rem; }
+    .empty-sub { font-size: 0.82rem; color: var(--muted2); font-weight: 600; max-width: 380px; margin: 0 auto 1.5rem; line-height: 1.7; }
+    .example-chips { display: flex; flex-wrap: wrap; gap: 0.5rem; justify-content: center; }
+    .chip { padding: 0.35rem 1rem; border-radius: 20px; background: rgba(232,196,106,0.08); border: 1px solid rgba(232,196,106,0.2); color: var(--accent); font-size: 0.72rem; font-weight: 700; cursor: pointer; transition: all 0.2s; }
+    .chip:hover { background: var(--accent); color: #0a0c10; }
+
+    /* ── Result Card ── */
+    .result-card { background: var(--card); border: 1px solid var(--border2); border-radius: var(--radius); overflow: hidden; box-shadow: var(--shadow); animation: fadeUp 0.4s ease both; }
+    .result-strip { height: 3px; background: linear-gradient(90deg, var(--accent), var(--accent-dark)); }
+
+    .result-header { padding: 1.8rem 1.8rem 1.4rem; background: linear-gradient(135deg, var(--card) 0%, var(--card2) 100%); border-bottom: 1px solid var(--border); }
+    .result-route { display: flex; align-items: center; gap: 0.5rem; font-size: 0.7rem; font-weight: 800; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted2); margin-bottom: 0.7rem; }
+    .route-flag { font-size: 1.2rem; }
+    .route-arrow { color: var(--accent); font-size: 0.9rem; }
+    .result-heading { font-size: 1.6rem; font-weight: 900; letter-spacing: -0.02em; margin-bottom: 1rem; line-height: 1.15; }
+    .badges-row { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+    .sbadge { display: inline-flex; align-items: center; gap: 0.35rem; padding: 0.4rem 1rem; border-radius: 20px; font-size: 0.72rem; font-weight: 800; }
+    .sbadge-green  { background: var(--green-light);  color: var(--green);  border: 1px solid rgba(52,211,153,0.25); }
+    .sbadge-blue   { background: var(--blue-light);   color: var(--blue);   border: 1px solid rgba(79,158,255,0.25); }
+    .sbadge-orange { background: var(--orange-light); color: var(--orange); border: 1px solid rgba(251,146,60,0.25); }
+    .sbadge-red    { background: var(--red-light);    color: var(--red);    border: 1px solid rgba(248,113,113,0.25); }
+    .sbadge-grey   { background: rgba(255,255,255,0.05); color: var(--muted2); border: 1px solid var(--border); }
+
+    /* Quick stats */
+    .qstats { display: grid; grid-template-columns: repeat(4,1fr); background: var(--bg); border-bottom: 1px solid var(--border); }
+    @media (max-width: 580px) { .qstats { grid-template-columns: repeat(2,1fr); } }
+    .qstat { padding: 1.1rem 1.3rem; border-right: 1px solid var(--border); }
+    .qstat:last-child { border-right: none; }
+    @media (max-width: 580px) { .qstat:nth-child(2) { border-right: none; } .qstat:nth-child(3) { border-right: 1px solid var(--border); } }
+    .qstat-label { font-size: 0.58rem; font-weight: 800; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); margin-bottom: 0.35rem; }
+    .qstat-value { font-size: 0.92rem; font-weight: 800; color: var(--text); }
+    .qstat-value.gold { color: var(--accent); }
+    .qstat-value.green { color: var(--green); }
+    .qstat-value.orange { color: var(--orange); }
+    .qstat-value.blue { color: var(--blue); }
+
+    /* Info grid */
+    .info-grid { display: grid; grid-template-columns: 1fr 1fr; }
+    @media (max-width: 600px) { .info-grid { grid-template-columns: 1fr; } }
+    .info-block { padding: 1.4rem 1.6rem; border-right: 1px solid var(--border); border-bottom: 1px solid var(--border); }
+    .info-block:nth-child(even) { border-right: none; }
+    .info-block:nth-last-child(-n+2) { border-bottom: none; }
+    @media (max-width: 600px) { .info-block { border-right: none !important; } .info-block:last-child { border-bottom: none; } }
+    .info-block-title { font-size: 0.62rem; font-weight: 800; letter-spacing: 0.12em; text-transform: uppercase; color: var(--accent); margin-bottom: 0.7rem; display: flex; align-items: center; gap: 0.4rem; }
+    .info-block-content { font-size: 0.82rem; color: var(--muted2); line-height: 1.75; font-weight: 600; }
+    .info-block-content ul { padding-left: 1.1rem; }
+    .info-block-content ul li { margin-bottom: 0.35rem; color: var(--text); }
+    .info-block-content strong { color: var(--text); font-weight: 800; }
+
+    /* Tips */
+    .tips-bar { background: rgba(232,196,106,0.05); border-top: 1px solid rgba(232,196,106,0.15); padding: 1.3rem 1.6rem; }
+    .tips-title { font-size: 0.62rem; font-weight: 800; letter-spacing: 0.12em; text-transform: uppercase; color: var(--accent); margin-bottom: 0.6rem; }
+    .tips-content { font-size: 0.82rem; color: var(--muted2); line-height: 1.75; font-weight: 600; }
+    .tips-content ul { padding-left: 1.1rem; }
+    .tips-content ul li { margin-bottom: 0.3rem; color: var(--text); }
+
+    /* Warning */
+    .warn-bar { background: var(--orange-light); border-top: 1px solid rgba(251,146,60,0.2); padding: 1rem 1.6rem; display: flex; align-items: flex-start; gap: 0.7rem; }
+    .warn-text { font-size: 0.78rem; color: var(--orange); line-height: 1.65; font-weight: 700; }
+
+    /* Popular */
+    .popular { margin-top: 2.5rem; }
+    .popular-title { font-size: 0.68rem; font-weight: 800; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted2); margin-bottom: 1rem; }
+    .popular-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 0.7rem; }
+    @media (max-width: 560px) { .popular-grid { grid-template-columns: 1fr 1fr; } }
+    .pop-card { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 0.9rem 1rem; cursor: pointer; transition: all 0.2s; display: flex; align-items: center; gap: 0.7rem; }
+    .pop-card:hover { border-color: var(--accent); background: rgba(232,196,106,0.05); transform: translateY(-2px); box-shadow: 0 4px 16px rgba(0,0,0,0.3); }
+    .pop-flag { font-size: 1.3rem; line-height: 1; }
+    .pop-name { font-size: 0.78rem; font-weight: 800; color: var(--text); }
+    .pop-sub { font-size: 0.65rem; color: var(--muted2); font-weight: 600; margin-top: 0.1rem; }
+
+    footer { position: relative; z-index: 1; text-align: center; font-size: 0.65rem; color: var(--muted); margin-top: 3rem; line-height: 2.2; padding: 0 1rem 2rem; }
+    footer strong { color: var(--accent); font-weight: 900; }
+    footer a { color: var(--accent); text-decoration: none; font-weight: 700; }
+
+    @keyframes fadeUp { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: translateY(0); } }
+    @keyframes spin { to { transform: rotate(360deg); } }
+    @keyframes modalIn { from { opacity: 0; transform: scale(0.95); } to { opacity: 1; transform: scale(1); } }
+  </style>
+</head>
+<body>
+
+<!-- Modal -->
+<div class="modal-overlay" id="modal">
+  <div class="modal">
+    <div class="modal-icon">🔑</div>
+    <div class="modal-title">Enter Your Gemini API Key</div>
+    <div class="modal-sub">Your key is stored only in your browser and sent directly to Google. We never store or see it.</div>
+    <input class="modal-input" id="apiKeyInput" type="password" placeholder="AIza...paste your key here" autocomplete="off"/>
+    <button class="modal-btn" onclick="saveApiKey()">Save & Start Checking Visas</button>
+    <div class="modal-note">Get a free key at <a href="https://aistudio.google.com" target="_blank">aistudio.google.com</a> → API Keys → Create API Key. 100% free, takes 2 minutes.</div>
+  </div>
+</div>
+
+<!-- Topbar -->
+<nav class="topbar">
+  <a class="brand" href="#">
+    <div class="brand-icon">✈️</div>
+    <div class="brand-name">Visa<span>Guide</span></div>
+  </a>
+  <div class="api-badge" id="apiBadge" onclick="openModal()">
+    <span class="dot"></span>
+    <span id="apiStatus">Add API Key</span>
+  </div>
+</nav>
+
+<!-- Hero -->
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-content">
+    <div class="hero-tag">✦ AI-Powered · Free · No Signup Required</div>
+    <h1>Visa Requirements<br/>for <em>Any Country</em><br/>Instantly</h1>
+    <p class="hero-sub">Enter your passport and destination — get a complete visa guide with documents, costs, processing time and application steps.</p>
+    <div class="hero-stats">
+      <div class="hero-stat"><div class="hero-stat-num">195+</div><div class="hero-stat-label">Countries</div></div>
+      <div class="hero-stat"><div class="hero-stat-num">Free</div><div class="hero-stat-label">Always</div></div>
+      <div class="hero-stat"><div class="hero-stat-num">AI</div><div class="hero-stat-label">Powered</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- Main -->
+<main class="main">
+
+  <div class="search-card">
+    <div class="search-title">🌍 Visa Check</div>
+    <div class="search-grid">
+      <div class="field-group">
+        <span class="field-label">Your Passport / Nationality</span>
+        <select id="fromCountry">
+          <option value="">Select your country...</option>
+          <option>Afghanistan</option><option>Albania</option><option>Algeria</option><option>Argentina</option><option>Australia</option><option>Austria</option><option>Azerbaijan</option><option>Bahrain</option><option>Bangladesh</option><option>Belgium</option><option>Brazil</option><option>Canada</option><option>Chile</option><option>China</option><option>Colombia</option><option>Croatia</option><option>Czech Republic</option><option>Denmark</option><option>Egypt</option><option>Ethiopia</option><option>Finland</option><option>France</option><option>Germany</option><option>Ghana</option><option>Greece</option><option>Hungary</option><option>India</option><option>Indonesia</option><option>Iran</option><option>Iraq</option><option>Ireland</option><option>Israel</option><option>Italy</option><option>Japan</option><option>Jordan</option><option>Kazakhstan</option><option>Kenya</option><option>Kuwait</option><option>Lebanon</option><option>Malaysia</option><option>Mexico</option><option>Morocco</option><option>Netherlands</option><option>New Zealand</option><option>Nigeria</option><option>Norway</option><option>Oman</option><option>Pakistan</option><option>Philippines</option><option>Poland</option><option>Portugal</option><option>Qatar</option><option>Romania</option><option>Russia</option><option>Saudi Arabia</option><option>Senegal</option><option>Singapore</option><option>South Africa</option><option>South Korea</option><option>Spain</option><option>Sri Lanka</option><option>Sudan</option><option>Sweden</option><option>Switzerland</option><option>Syria</option><option>Tanzania</option><option>Thailand</option><option>Tunisia</option><option>Turkey</option><option>UAE</option><option>Uganda</option><option>UK</option><option>Ukraine</option><option>USA</option><option>Uzbekistan</option><option>Vietnam</option><option>Yemen</option><option>Zimbabwe</option>
+        </select>
+      </div>
+      <div class="field-group">
+        <span class="field-label">Destination Country</span>
+        <select id="toCountry">
+          <option value="">Select destination...</option>
+          <option>Afghanistan</option><option>Albania</option><option>Algeria</option><option>Argentina</option><option>Australia</option><option>Austria</option><option>Azerbaijan</option><option>Bahrain</option><option>Bangladesh</option><option>Belgium</option><option>Brazil</option><option>Canada</option><option>Chile</option><option>China</option><option>Colombia</option><option>Croatia</option><option>Czech Republic</option><option>Denmark</option><option>Egypt</option><option>Ethiopia</option><option>Finland</option><option>France</option><option>Germany</option><option>Ghana</option><option>Greece</option><option>Hungary</option><option>India</option><option>Indonesia</option><option>Iran</option><option>Iraq</option><option>Ireland</option><option>Israel</option><option>Italy</option><option>Japan</option><option>Jordan</option><option>Kazakhstan</option><option>Kenya</option><option>Kuwait</option><option>Lebanon</option><option>Malaysia</option><option>Mexico</option><option>Morocco</option><option>Netherlands</option><option>New Zealand</option><option>Nigeria</option><option>Norway</option><option>Oman</option><option>Pakistan</option><option>Philippines</option><option>Poland</option><option>Portugal</option><option>Qatar</option><option>Romania</option><option>Russia</option><option>Saudi Arabia</option><option>Senegal</option><option>Singapore</option><option>South Africa</option><option>South Korea</option><option>Spain</option><option>Sri Lanka</option><option>Sudan</option><option>Sweden</option><option>Switzerland</option><option>Syria</option><option>Tanzania</option><option>Thailand</option><option>Tunisia</option><option>Turkey</option><option>UAE</option><option>Uganda</option><option>UK</option><option>Ukraine</option><option>USA</option><option>Uzbekistan</option><option>Vietnam</option><option>Yemen</option><option>Zimbabwe</option>
+        </select>
+      </div>
+      <div class="field-group">
+        <span class="field-label">Purpose of Visit</span>
+        <select id="purpose">
+          <option>Tourism / Holiday</option><option>Business</option><option>Study</option>
+          <option>Work</option><option>Transit</option><option>Medical</option><option>Family Visit</option>
+        </select>
+      </div>
+    </div>
+    <button class="search-btn" id="searchBtn" onclick="checkVisa()">✈️ Check Visa Requirements</button>
+  </div>
+
+  <div class="loading-state" id="loading">
+    <div class="spinner"></div>
+    <div class="loading-text">Checking visa requirements...</div>
+    <div class="loading-sub">Analysing entry rules, documents and costs</div>
+  </div>
+
+  <div id="results">
+    <div class="empty-state">
+      <div class="empty-icon">🗺️</div>
+      <div class="empty-title">Where are you travelling?</div>
+      <div class="empty-sub">Select your passport and destination to get a complete visa guide instantly — free, no signup needed.</div>
+      <div class="example-chips">
+        <span class="chip" onclick="quickSearch('Pakistan','UK','Tourism / Holiday')">🇵🇰 → 🇬🇧 UK</span>
+        <span class="chip" onclick="quickSearch('India','USA','Tourism / Holiday')">🇮🇳 → 🇺🇸 USA</span>
+        <span class="chip" onclick="quickSearch('UK','UAE','Tourism / Holiday')">🇬🇧 → 🇦🇪 UAE</span>
+        <span class="chip" onclick="quickSearch('Nigeria','Canada','Business')">🇳🇬 → 🇨🇦 Canada</span>
+        <span class="chip" onclick="quickSearch('Bangladesh','Germany','Study')">🇧🇩 → 🇩🇪 Germany</span>
+        <span class="chip" onclick="quickSearch('Philippines','Japan','Tourism / Holiday')">🇵🇭 → 🇯🇵 Japan</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="popular">
+    <div class="popular-title">🔥 Popular Searches</div>
+    <div class="popular-grid">
+      <div class="pop-card" onclick="quickSearch('Pakistan','UK','Tourism / Holiday')"><div class="pop-flag">🇵🇰🇬🇧</div><div><div class="pop-name">Pakistan → UK</div><div class="pop-sub">Tourist Visa</div></div></div>
+      <div class="pop-card" onclick="quickSearch('India','Canada','Tourism / Holiday')"><div class="pop-flag">🇮🇳🇨🇦</div><div><div class="pop-name">India → Canada</div><div class="pop-sub">Tourist Visa</div></div></div>
+      <div class="pop-card" onclick="quickSearch('Nigeria','UK','Business')"><div class="pop-flag">🇳🇬🇬🇧</div><div><div class="pop-name">Nigeria → UK</div><div class="pop-sub">Business Visa</div></div></div>
+      <div class="pop-card" onclick="quickSearch('Philippines','UAE','Work')"><div class="pop-flag">🇵🇭🇦🇪</div><div><div class="pop-name">Philippines → UAE</div><div class="pop-sub">Work Visa</div></div></div>
+      <div class="pop-card" onclick="quickSearch('Bangladesh','UK','Study')"><div class="pop-flag">🇧🇩🇬🇧</div><div><div class="pop-name">Bangladesh → UK</div><div class="pop-sub">Student Visa</div></div></div>
+      <div class="pop-card" onclick="quickSearch('UK','USA','Tourism / Holiday')"><div class="pop-flag">🇬🇧🇺🇸</div><div><div class="pop-name">UK → USA</div><div class="pop-sub">Tourist / ESTA</div></div></div>
+    </div>
+  </div>
+
+</main>
+
+<footer>
+  <strong>VISAGUIDE</strong> · © 2026 VisaGuide by G. Shakeel. All rights reserved.<br/>
+  ⚠️ For informational purposes only. Always verify with the official embassy before travelling.<br/>
+  <a href="https://github.com/byshak" target="_blank">github.com/byshak</a>
+</footer>
+
+<script>
+function openModal() { document.getElementById('modal').classList.add('open'); }
+function closeModal() { document.getElementById('modal').classList.remove('open'); }
+document.getElementById('modal').addEventListener('click', e => { if (e.target === document.getElementById('modal')) closeModal(); });
+
+function saveApiKey() {
+  const key = document.getElementById('apiKeyInput').value.trim();
+  if (!key) return alert('Please enter your API key.');
+  localStorage.setItem('gemini_key', key);
+  updateKeyStatus(); closeModal();
+}
+
+function updateKeyStatus() {
+  const key = localStorage.getItem('gemini_key');
+  const badge = document.getElementById('apiBadge');
+  const status = document.getElementById('apiStatus');
+  if (key) { badge.className = 'api-badge connected'; status.textContent = '● Connected'; }
+  else { badge.className = 'api-badge'; status.textContent = 'Add API Key'; }
+}
+
+async function callGemini(prompt) {
+  const key = localStorage.getItem('gemini_key');
+  if (!key) { openModal(); throw new Error('No API key'); }
+  const models = ['gemini-2.5-flash', 'gemini-2.0-flash', 'gemini-2.0-flash-lite'];
+  let lastError = 'Unknown error';
+  for (const model of models) {
+    try {
+      const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${key}`,
+        { method: 'POST', headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ contents: [{ parts: [{ text: prompt }] }], generationConfig: { temperature: 0.3, maxOutputTokens: 3000 } }) });
+      const data = await res.json();
+      if (data.error) { lastError = data.error.message; continue; }
+      const text = data.candidates?.[0]?.content?.parts?.[0]?.text;
+      if (text) return text;
+    } catch(e) { lastError = e.message; }
+  }
+  throw new Error(lastError);
+}
+
+function quickSearch(from, to, purpose) {
+  const fromEl = document.getElementById('fromCountry');
+  const toEl   = document.getElementById('toCountry');
+  const purEl  = document.getElementById('purpose');
+  for (let o of fromEl.options) if (o.text === from) { fromEl.value = o.value || from; fromEl.selectedIndex = o.index; break; }
+  for (let o of toEl.options)   if (o.text === to)   { toEl.value   = o.value || to;   toEl.selectedIndex   = o.index; break; }
+  for (let o of purEl.options)  if (o.text === purpose) { purEl.value = o.value || purpose; purEl.selectedIndex = o.index; break; }
+  checkVisa();
+}
+
+async function checkVisa() {
+  const from    = document.getElementById('fromCountry').value;
+  const to      = document.getElementById('toCountry').value;
+  const purpose = document.getElementById('purpose').value;
+  if (!from) { alert('Please select your nationality.'); return; }
+  if (!to)   { alert('Please select a destination.'); return; }
+  if (from === to) { alert('Nationality and destination cannot be the same.'); return; }
+  if (!localStorage.getItem('gemini_key')) { openModal(); return; }
+
+  const btn = document.getElementById('searchBtn');
+  btn.disabled = true; btn.textContent = '⏳ Checking...';
+  document.getElementById('loading').style.display = 'block';
+  document.getElementById('results').innerHTML = '';
+
+  const prompt = `You are a visa requirements expert. Provide accurate visa information for:
+Passport: ${from} | Destination: ${to} | Purpose: ${purpose}
+
+Use EXACTLY this format:
+
+VISA_STATUS: [Visa Free / Visa on Arrival / eVisa / Visa Required / Not Permitted]
+VISA_TYPE: [specific visa name or programme]
+MAX_STAY: [e.g. 90 days]
+PROCESSING_TIME: [e.g. 15 working days]
+COST: [e.g. USD 150 or Free]
+VALIDITY: [e.g. 6 months single entry]
+
+DOCUMENTS_REQUIRED:
+- [document 1]
+- [document 2]
+- [document 3]
+
+APPLICATION_PROCESS:
+1. [step one]
+2. [step two]
+3. [step three]
+
+FINANCIAL_REQUIREMENTS:
+- [requirement 1]
+- [requirement 2]
+
+IMPORTANT_NOTES:
+- [note 1]
+- [note 2]
+
+PRO_TIPS:
+- [tip 1]
+- [tip 2]
+
+WARNING:
+[main warning in one sentence]
+
+Be specific to ${from} passport holders. Keep responses concise.`;
+
+  try {
+    const raw = await callGemini(prompt);
+    renderResult(raw, from, to, purpose);
+  } catch(err) {
+    document.getElementById('results').innerHTML = `
+      <div class="empty-state">
+        <div class="empty-icon">⚠️</div>
+        <div class="empty-title">Something went wrong</div>
+        <div class="empty-sub">${err.message === 'No API key' ? 'Please add your Gemini API key.' : 'Error: ' + err.message}</div>
+      </div>`;
+  }
+  document.getElementById('loading').style.display = 'none';
+  btn.disabled = false; btn.textContent = '✈️ Check Visa Requirements';
+}
+
+function extract(text, key) {
+  const m = text.match(new RegExp(`${key}:\\s*([^\\n]+)`));
+  return m ? m[1].trim() : 'N/A';
+}
+function extractSection(text, key) {
+  const m = text.match(new RegExp(`${key}:\\n([\\s\\S]*?)(?=\\n[A-Z_]+:|$)`));
+  return m ? m[1].trim() : '';
+}
+function toList(text) {
+  if (!text) return '<li>Not available</li>';
+  return text.split('\n').filter(l => l.trim()).map(l => `<li>${l.replace(/^[-•*\d.]\s*/,'')}</li>`).join('');
+}
+function statusClass(s) {
+  if (/free/i.test(s)) return 'sbadge-green';
+  if (/arrival|evisa/i.test(s)) return 'sbadge-blue';
+  if (/required/i.test(s)) return 'sbadge-orange';
+  if (/not permitted/i.test(s)) return 'sbadge-red';
+  return 'sbadge-grey';
+}
+function statusEmoji(s) {
+  if (/free/i.test(s)) return '✅';
+  if (/arrival|evisa/i.test(s)) return '🔵';
+  if (/required/i.test(s)) return '📋';
+  if (/not permitted/i.test(s)) return '🚫';
+  return '✈️';
+}
+
+function renderResult(raw, from, to, purpose) {
+  const status   = extract(raw, 'VISA_STATUS');
+  const type     = extract(raw, 'VISA_TYPE');
+  const maxStay  = extract(raw, 'MAX_STAY');
+  const procTime = extract(raw, 'PROCESSING_TIME');
+  const cost     = extract(raw, 'COST');
+  const validity = extract(raw, 'VALIDITY');
+  const docs     = extractSection(raw, 'DOCUMENTS_REQUIRED');
+  const process  = extractSection(raw, 'APPLICATION_PROCESS');
+  const finance  = extractSection(raw, 'FINANCIAL_REQUIREMENTS');
+  const notes    = extractSection(raw, 'IMPORTANT_NOTES');
+  const tips     = extractSection(raw, 'PRO_TIPS');
+  const warning  = extract(raw, 'WARNING');
+
+  document.getElementById('results').innerHTML = `
+    <div class="result-card">
+      <div class="result-strip"></div>
+      <div class="result-header">
+        <div class="result-route">
+          <span>${from}</span>
+          <span class="route-arrow">→</span>
+          <span>${to}</span>
+          <span style="opacity:0.5;margin-left:0.3rem">· ${purpose}</span>
+        </div>
+        <div class="result-heading">${statusEmoji(status)} ${status}</div>
+        <div class="badges-row">
+          <span class="sbadge ${statusClass(status)}">${status}</span>
+          <span class="sbadge sbadge-grey">📋 ${type}</span>
+        </div>
+      </div>
+
+      <div class="qstats">
+        <div class="qstat"><div class="qstat-label">Max Stay</div><div class="qstat-value blue">${maxStay}</div></div>
+        <div class="qstat"><div class="qstat-label">Processing</div><div class="qstat-value orange">${procTime}</div></div>
+        <div class="qstat"><div class="qstat-label">Cost</div><div class="qstat-value ${/free/i.test(cost)?'green':'orange'}">${cost}</div></div>
+        <div class="qstat"><div class="qstat-label">Validity</div><div class="qstat-value gold">${validity}</div></div>
+      </div>
+
+      <div class="info-grid">
+        <div class="info-block"><div class="info-block-title">📄 Documents Required</div><div class="info-block-content"><ul>${toList(docs)}</ul></div></div>
+        <div class="info-block"><div class="info-block-title">🔢 Application Process</div><div class="info-block-content"><ul>${toList(process)}</ul></div></div>
+        <div class="info-block"><div class="info-block-title">💰 Financial Requirements</div><div class="info-block-content"><ul>${toList(finance)}</ul></div></div>
+        <div class="info-block"><div class="info-block-title">📌 Important Notes</div><div class="info-block-content"><ul>${toList(notes)}</ul></div></div>
+      </div>
+
+      ${tips ? `<div class="tips-bar"><div class="tips-title">💡 Pro Tips</div><div class="tips-content"><ul>${toList(tips)}</ul></div></div>` : ''}
+      ${warning && warning !== 'N/A' ? `<div class="warn-bar"><span>⚠️</span><div class="warn-text">${warning}</div></div>` : ''}
+    </div>`;
+}
+
+updateKeyStatus();
+if (!localStorage.getItem('gemini_key')) setTimeout(openModal, 900);
+</script>
+</body>
+</html>
